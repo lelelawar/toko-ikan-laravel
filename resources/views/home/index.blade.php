@@ -5,7 +5,6 @@
 
 {{-- HERO --}}
 <section class="hero-section position-relative overflow-hidden">
-    {{-- Ganti src dengan foto hero lo nanti --}}
     <img src="{{ asset('images/hero.jpg') }}" alt="Hero" class="hero-bg">
     <div class="hero-overlay"></div>
     <div class="container position-relative z-1 py-5">
@@ -30,19 +29,21 @@
     </div>
 </section>
 
-{{-- NAVBAR SECONDARY --}}
+{{-- FILTER --}}
 <div class="bg-white border-bottom py-2 sticky-top" style="top:56px;z-index:90;">
     <div class="container">
         <form method="GET" class="row g-2 align-items-center">
             <div class="col-md-5">
                 <input type="text" name="search" class="form-control form-control-sm"
-                       placeholder="Cari nama ikan..." value="{{ request('search') }}">
+                       placeholder="Cari nama produk..." value="{{ request('search') }}">
             </div>
             <div class="col-md-4">
-                <select name="jenis" class="form-select form-select-sm">
-                    <option value="">Semua Jenis</option>
-                    @foreach($jenis as $j)
-                        <option value="{{ $j }}" {{ request('jenis') == $j ? 'selected' : '' }}>{{ $j }}</option>
+                <select name="kategori" class="form-select form-select-sm">
+                    <option value="">Semua Kategori</option>
+                    @foreach($kategori as $k)
+                        <option value="{{ $k->id }}" {{ request('kategori') == $k->id ? 'selected' : '' }}>
+                            {{ $k->nama_kategori }}
+                        </option>
                     @endforeach
                 </select>
             </div>
@@ -50,7 +51,7 @@
                 <button type="submit" class="btn btn-primary btn-sm px-3">
                     <i class="bi bi-search me-1"></i>Cari
                 </button>
-                @if(request()->hasAny(['search','jenis']))
+                @if(request()->hasAny(['search','kategori']))
                     <a href="{{ route('home') }}" class="btn btn-outline-secondary btn-sm ms-1">Reset</a>
                 @endif
             </div>
@@ -68,49 +69,50 @@
             </a>
         </div>
 
-        @if($ikan->isEmpty())
+        @if($produk->isEmpty())
             <div class="text-center py-5 text-muted">
                 <i class="bi bi-fish display-3 d-block mb-3"></i>
-                <p>Tidak ada ikan yang ditemukan.</p>
+                <p>Tidak ada produk yang ditemukan.</p>
             </div>
         @else
             <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
-                @foreach($ikan as $i)
+                @foreach($produk as $p)
                 <div class="col">
                     <div class="card h-100 border-0 shadow-sm product-card">
                         <div class="product-img-wrap">
-                            @if($i->foto)
-                                <img src="{{ asset('storage/' . $i->foto) }}"
-                                     alt="{{ $i->nama_ikan }}" class="product-img">
+                            @if($p->foto)
+                                <img src="{{ asset('storage/' . $p->foto) }}"
+                                     alt="{{ $p->nama_produk }}" class="product-img">
                             @else
                                 <div class="product-img-placeholder">
                                     <i class="bi bi-fish"></i>
                                 </div>
                             @endif
-                            @if($i->stok <= 0)
+                            @if($p->stok <= 0)
                                 <span class="badge bg-danger position-absolute top-0 end-0 m-2">Habis</span>
                             @endif
                         </div>
                         <div class="card-body p-3">
-                            <h6 class="fw-bold mb-0">{{ $i->nama_ikan }}</h6>
-                            @if($i->jenis)
-                                <small class="text-muted">{{ $i->jenis }}</small>
-                            @endif
-                            <div class="mt-2 mb-3">
-                                <span class="fw-bold text-primary fs-6">
-                                    Rp {{ number_format($i->harga,0,',','.') }}
-                                </span>
-                                <small class="text-muted d-block">per {{ $i->satuan }}</small>
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <h6 class="fw-bold mb-0">{{ $p->nama_produk }}</h6>
+                                @if($p->stok > 0)
+                                    <span class="badge bg-success" style="font-size:.7rem;">Tersedia</span>
+                                @endif
                             </div>
-                            <div class="d-flex justify-content-between align-items-center">
+                            @if($p->kategori)
+                                <small class="text-muted">{{ $p->kategori->nama_kategori }}</small>
+                            @endif
+                            <div class="mt-2">
+                                <div class="fw-bold text-primary fs-6">
+                                    Rp {{ number_format($p->harga,0,',','.') }}
+                                </div>
+                                <small class="text-muted">per {{ $p->satuan }}</small>
+                            </div>
+                            <div class="mt-2 pt-2 border-top">
                                 <small class="text-muted">
                                     <i class="bi bi-box me-1"></i>
-                                    Stok: <strong>{{ $i->stok }}</strong>
+                                    Stok: <strong>{{ $p->stok }} {{ $p->satuan }}</strong>
                                 </small>
-                                <button class="btn btn-primary btn-sm rounded-pill px-3"
-                                        onclick="alert('Hubungi kami untuk pemesanan!')">
-                                    Lihat Detail
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -119,7 +121,7 @@
             </div>
 
             <div class="mt-4 d-flex justify-content-center">
-                {{ $ikan->links() }}
+                {{ $produk->links() }}
             </div>
         @endif
     </div>
@@ -184,7 +186,6 @@
                 </a>
             </div>
             <div class="col-lg-6">
-                {{-- Ganti dengan foto toko/ikan lo nanti --}}
                 <div class="about-img-wrap">
                     <img src="{{ asset('images/about.jpg') }}" alt="Tentang Kami"
                          class="rounded-4 w-100 shadow-lg about-img"
@@ -203,7 +204,6 @@
 
 @push('styles')
 <style>
-/* Hero */
 .hero-section { min-height: 480px; background: #1a2332; }
 .hero-bg {
     position: absolute; inset: 0;
@@ -214,8 +214,6 @@
     position: absolute; inset: 0;
     background: linear-gradient(135deg, rgba(26,35,50,.85) 0%, rgba(29,111,164,.6) 100%);
 }
-
-/* Product card */
 .product-card { border-radius: 12px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
 .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12) !important; }
 .product-img-wrap { position: relative; height: 180px; overflow: hidden; background: #f0f4f8; }
@@ -227,15 +225,11 @@
     font-size: 4rem; color: #adb5bd;
     background: linear-gradient(135deg, #e8f4f8, #d0e8f0);
 }
-
-/* Feature icon */
 .feature-icon {
     width: 70px; height: 70px; border-radius: 20px;
     display: flex; align-items: center; justify-content: center;
     font-size: 1.8rem; margin: 0 auto;
 }
-
-/* About image */
 .about-img-wrap { position: relative; }
 .about-img { max-height: 380px; object-fit: cover; }
 .about-img-placeholder {

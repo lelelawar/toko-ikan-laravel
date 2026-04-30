@@ -3,26 +3,32 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Ikan;
+use App\Models\Produk;
+use App\Models\Kategori;
 
 class HomeController extends Controller
 {
     public function index(Request $request)
-    {
-        $query = Ikan::where('is_active', true);
+{
+    // 1. Hapus 'where is_active' karena kolomnya belum ada di database lo
+    $query = Produk::with('kategori');
 
-        if ($request->filled('jenis')) {
-            $query->where('jenis', $request->jenis);
-        }
-        if ($request->filled('search')) {
-            $query->where('nama_ikan', 'like', '%' . $request->search . '%');
-        }
-
-        $ikan  = $query->orderBy('nama_ikan')->paginate(12);
-        $jenis = Ikan::where('is_active', true)->distinct()->pluck('jenis');
-
-        return view('home.index', compact('ikan', 'jenis'));
+    // 2. Filter Kategori
+    if ($request->filled('kategori')) {
+        $query->where('kategori_id', $request->kategori);
     }
+    
+    // 3. Filter Search (Pastikan di database namanya 'nama_produk')
+    if ($request->filled('search')) {
+        $query->where('nama_produk', 'like', '%' . $request->search . '%');
+    }
+
+    // 4. Ambil data dengan urutan nama
+    $produk   = $query->orderBy('nama_produk')->paginate(12);
+    $kategori = Kategori::all();
+
+    return view('home.index', compact('produk', 'kategori'));
+}
 
     public function about()
     {

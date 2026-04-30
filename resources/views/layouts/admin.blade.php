@@ -276,10 +276,12 @@
     </a>
 
     <div class="nav-label">Manajemen</div>
-    <a href="{{ route('admin.ikan.index') }}"
-       class="nav-link {{ request()->routeIs('admin.ikan.*') ? 'active' : '' }}">
-        <i class="bi bi-fish"></i> Data Produk
-    </a>
+<a href="{{ route('admin.produk.index') }}" class="nav-link {{ request()->routeIs('admin.produk.*') ? 'active' : '' }}">
+    <i class="bi bi-box-seam"></i> Data Produk
+</a>
+<a href="{{ route('admin.kategori.index') }}" class="nav-link {{ request()->routeIs('admin.kategori.*') ? 'active' : '' }}">
+    <i class="bi bi-grid"></i> Kategori
+</a>
     <a href="{{ route('admin.transaksi.index') }}"
        class="nav-link {{ request()->routeIs('admin.transaksi.*') ? 'active' : '' }}">
         <i class="bi bi-receipt"></i> Transaksi

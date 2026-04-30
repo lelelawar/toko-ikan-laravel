@@ -6,12 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 class Transaksi extends Model
 {
     protected $table = 'transaksi';
-
     protected $fillable = [
         'user_id', 'no_transaksi', 'tanggal',
         'total_harga', 'keterangan',
     ];
-
     protected $casts = ['tanggal' => 'date'];
 
     public function user()

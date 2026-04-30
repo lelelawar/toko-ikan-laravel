@@ -6,18 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-       public function up(): void
+    public function up(): void
 {
-    Schema::create('ikan', function (Blueprint $table) {
+    Schema::create('produk', function (Blueprint $table) {
         $table->id();
-        $table->string('nama_ikan');
-        $table->string('jenis')->nullable();
+        $table->foreignId('kategori_id')->constrained('kategori');
+        $table->string('nama_produk');
         $table->decimal('harga', 10, 2);
         $table->integer('stok')->default(0);
         $table->string('satuan')->default('ekor');
         $table->text('deskripsi')->nullable();
         $table->string('foto')->nullable();
-        $table->boolean('is_active')->default(true); // ← pastikan baris ini ada
+        $table->boolean('is_active')->default(true);
         $table->timestamps();
     });
 }
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('ikan');
+        Schema::dropIfExists('produk');
     }
 };

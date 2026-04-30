@@ -6,15 +6,12 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
 {
     Schema::create('transaksi_detail', function (Blueprint $table) {
         $table->id();
         $table->foreignId('transaksi_id')->constrained('transaksi')->cascadeOnDelete();
-        $table->foreignId('ikan_id')->constrained('ikan');
+        $table->foreignId('produk_id')->constrained('produk');
         $table->integer('jumlah');
         $table->decimal('harga_satuan', 10, 2);
         $table->decimal('subtotal', 12, 2);
@@ -27,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('transaksi_detail');
+        Schema::dropIfExists('transaksi_detail_table_baru');
     }
 };
