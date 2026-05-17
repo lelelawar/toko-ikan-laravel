@@ -18,7 +18,6 @@
                     <th>Kategori</th>
                     <th>Harga</th>
                     <th>Stok</th>
-                    <th>Status</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -37,14 +36,7 @@
                         <span class="{{ $p->stok <= 10 ? 'text-danger fw-bold' : '' }}">
                             {{ $p->stok }} {{ $p->satuan }}
                         </span>
-                    </td>
-                    <td>
-                        @if($p->is_active)
-                            <span class="badge bg-success">Aktif</span>
-                        @else
-                            <span class="badge bg-secondary">Nonaktif</span>
-                        @endif
-                    </td>
+                    </td>           
                     <td>
                         <a href="{{ route('admin.produk.edit', $p) }}" class="btn btn-warning btn-sm">
                             <i class="bi bi-pencil"></i>

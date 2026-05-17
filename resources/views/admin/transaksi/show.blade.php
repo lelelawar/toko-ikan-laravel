@@ -31,7 +31,7 @@
                 <table class="table table-bordered mt-3">
                     <thead class="table-light">
                         <tr>
-                            <th>Nama Ikan</th>
+                            <th>Nama Produk</th>
                             <th class="text-center">Jumlah</th>
                             <th class="text-end">Harga Satuan</th>
                             <th class="text-end">Subtotal</th>
@@ -40,8 +40,8 @@
                     <tbody>
                         @foreach($transaksi->detail as $d)
                         <tr>
-                            <td>{{ $d->ikan->nama_ikan }}</td>
-                            <td class="text-center">{{ $d->jumlah }} {{ $d->ikan->satuan }}</td>
+                            <td>{{ $d->produk->nama_produk }}</td>
+                            <td class="text-center">{{ $d->jumlah }} {{ $d->produk->satuan }}</td>
                             <td class="text-end">Rp {{ number_format($d->harga_satuan,0,',','.') }}</td>
                             <td class="text-end">Rp {{ number_format($d->subtotal,0,',','.') }}</td>
                         </tr>

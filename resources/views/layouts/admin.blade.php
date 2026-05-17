@@ -251,7 +251,7 @@
 <div class="topbar">
     <a href="{{ route('admin.dashboard') }}" class="brand">
         <span class="fish-icon">🐠</span>
-        ADMIN <span>&nbsp;🐟&nbsp; TOKO IKAN</span>
+        ADMIN <span> AMR AQUARIUM</span>
     </a>
     <div class="user-info">
         <div class="user-badge">
@@ -290,12 +290,13 @@
        class="nav-link {{ request()->routeIs('admin.laporan.*') ? 'active' : '' }}">
         <i class="bi bi-bar-chart-line"></i> Laporan
     </a>
-
-    <div class="nav-label">Lainnya</div>
+</div>
+    {{-- 
+    <div class="nav-label">Lainnya</div> 
     <a href="{{ route('home') }}" target="_blank" class="nav-link">
         <i class="bi bi-globe"></i> Lihat Website
     </a>
-</div>
+</div> --}}
 
 {{-- MAIN --}}
 <div id="main">
